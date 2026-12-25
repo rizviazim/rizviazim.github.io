@@ -4,227 +4,180 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Md. Rizvi Azim Khan | Monitoring, evaluation and data quality</title>
-<meta name="description" content="Portfolio of Md. Rizvi Azim Khan, a monitoring, evaluation and research professional in Dhaka. Try an interactive data quality work sample.">
+<meta name="description" content="Portfolio of Md. Rizvi Azim Khan, a monitoring, evaluation and research professional in Dhaka, with a working data quality dashboard.">
+<meta name="theme-color" content="#111839">
 <meta property="og:title" content="Md. Rizvi Azim Khan | Monitoring, evaluation and data quality">
-<meta property="og:description" content="Try an interactive data quality work sample and see project experience.">
+<meta property="og:description" content="Explore a working data quality dashboard and project experience.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123f50'/%3E%3Cpath d='M8 17l5 5L24 10' fill='none' stroke='%23ff9b57' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111839'/%3E%3Cg fill='%23f3f1ea'%3E%3Crect x='6' y='20' width='4' height='6'/%3E%3Crect x='12' y='18' width='4' height='8'/%3E%3Crect x='24' y='19' width='3' height='7'/%3E%3C/g%3E%3Crect x='18' y='6' width='4' height='20' fill='%23ff7d5c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
 <link rel="stylesheet" href="style.css">
-<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#dashboard">Skip to the dashboard</a>
 
-<header class="top">
-  <div class="wrap bar">
-    <a class="brand" href="#main">Rizvi Azim Khan</a>
-    <nav aria-label="Main">
-      <a href="#work">Work sample</a>
-      <a href="#experience">Experience</a>
-      <a href="#background">Background</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button id="theme" class="icon-btn" type="button" aria-label="Switch between light and dark">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
-    </button>
-  </div>
+<header class="top" id="top">
+  <a class="brand" href="#top">Rizvi Azim Khan</a>
+  <nav aria-label="Main">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#experience">Experience</a>
+    <a href="#background">Background</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn line cv" href="Rizvi_Azim_Khan_CV.pdf" download>Download CV</a>
 </header>
 
-<main id="main">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="intro">
-        <div class="who">
-          <img src="photo.jpg" width="72" height="72" alt="Portrait of Md. Rizvi Azim Khan">
-          <p><strong>Md. Rizvi Azim Khan</strong><br>Monitoring, evaluation and research, Dhaka</p>
+<main>
+<section class="hero" id="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <p class="who"><img src="photo.jpg" width="56" height="56" alt="Portrait of Md. Rizvi Azim Khan"><span><strong>Md. Rizvi Azim Khan</strong>Monitoring, evaluation and research, Dhaka</span></p>
+    <h1>I check the numbers behind development projects.</h1>
+    <div class="count">
+      <p><b id="count">17,442</b><span id="count-text" aria-live="polite">library book checkouts reported by 24 schools. How many are real?</span></p>
+      <button class="btn solid" id="verify" type="button">Check the school records</button>
+    </div>
+  </div>
+  <div class="cols-lab" id="cols" aria-hidden="true"></div>
+  <p class="tag" id="tag"></p>
+  <p class="hero-note"><span id="dot-key">Each dot is one book.</span> Fictional data.</p>
+</section>
+
+<section class="desk" id="dashboard">
+  <div class="desk-head">
+    <h2>The dashboard I would want on a field visit</h2>
+    <p>Drag the limits, open a school, trace the cause and correct the figure. Every number updates as you work. All schools and students are fictional.</p>
+  </div>
+
+  <div class="app">
+    <div class="app-bar">
+      <div class="tabs" role="tablist" aria-label="Dashboard views">
+        <button role="tab" id="t-dq" aria-controls="v-dq" aria-selected="true">Data quality</button>
+        <button role="tab" id="t-lib" aria-controls="v-lib" aria-selected="false" tabindex="-1">Libraries</button>
+        <button role="tab" id="t-stu" aria-controls="v-stu" aria-selected="false" tabindex="-1">Students</button>
+      </div>
+      <div class="tools">
+        <div class="seg" id="area" role="group" aria-label="Area"></div>
+        <button class="tool" id="table" type="button" aria-pressed="false">Table</button>
+        <button class="tool" id="csv" type="button">Export CSV</button>
+      </div>
+    </div>
+
+    <div class="view" id="v-dq" role="tabpanel" aria-labelledby="t-dq">
+      <div class="guide" id="guide">
+        <p id="guide-text">New here? Follow one check from first look to correction.</p>
+        <div><button class="btn line small" id="live" type="button">Watch reports arrive</button><button class="btn line small" id="guide-back" type="button" hidden>Back</button><button class="btn solid small" id="guide-next" type="button">Walk me through it</button></div><i id="live-bar"></i>
+      </div>
+      <dl class="kpis" id="kpis"></dl>
+      <div class="split">
+        <div class="pane">
+          <div class="pane-head"><h3>How far each report is from the school record</h3><ul class="legend" id="dq-legend"></ul></div>
+          <div class="plot" id="plot"></div>
+          <div class="schools" id="schools"></div>
+          <p class="hint">Drag the two dashed lines to change the limits. The scale is compressed so that small and very large differences both show.</p>
         </div>
-        <h1>I check whether field data is true.</h1>
-        <p class="lead">I have over two years of experience in research, monitoring support and reporting on World Bank and ADB funded projects, from KoboToolbox questionnaires to training evaluation reports.</p>
-        <div class="actions">
-          <a class="btn primary" href="Rizvi_Azim_Khan_CV.pdf" download>Download CV</a>
-          <a class="btn ghost" href="#work">Try the work sample</a>
+        <aside class="pane inspector" id="inspector" aria-live="polite"></aside>
+      </div>
+      <div class="pane causes-pane">
+        <div class="pane-head"><h3>Why the figures were wrong</h3><button class="tool" id="fixall" type="button">Correct all flagged</button></div>
+        <div class="causes" id="causes"></div>
+      </div>
+    </div>
+
+    <div class="view" id="v-lib" role="tabpanel" aria-labelledby="t-lib" hidden>
+      <div class="split">
+        <div class="pane">
+          <div class="pane-head"><h3 id="lib-title"></h3><div class="seg" id="round" role="group" aria-label="Rating round"><button type="button" data-r="0" aria-pressed="false">Round 1</button><button type="button" data-r="1" aria-pressed="true">Round 2</button></div></div>
+          <div class="lib" id="lib"></div>
+          <p class="hint">Columns show the total score. Cells show each part, from 0 to 3. Select a school to compare its two rounds.</p>
         </div>
-      </div>
-
-      <div class="sheet" aria-labelledby="game-title">
-        <h2 id="game-title">One of these reports is wrong. Can you find it?</h2>
-        <table class="register">
-          <thead><tr><th scope="col">School</th><th scope="col">Students</th><th scope="col">Books checked out</th><th scope="col"><span class="vh">Your choice</span></th></tr></thead>
-          <tbody id="game"></tbody>
-        </table>
-        <p id="game-msg" class="game-msg" aria-live="polite">Choose the school you would visit first.</p>
-        <p class="fine">Fictional data for one month.</p>
+        <aside class="pane" id="lib-side" aria-live="polite"></aside>
       </div>
     </div>
-  </section>
 
-  <section id="work" class="wrap section">
-    <div class="section-head">
-      <h2>Work sample: checking data from 27 schools</h2>
-      <p>This is a working version of my sample. Change the limits, select a result and see how the decision changes. All schools, students and figures are fictional, and I prepared the sample with AI assistance.</p>
-    </div>
-
-    <div class="tabs" role="tablist" aria-label="Work sample views">
-      <button role="tab" id="t-dqm" aria-controls="p-dqm" aria-selected="true">Data quality</button>
-      <button role="tab" id="t-lib" aria-controls="p-lib" aria-selected="false" tabindex="-1">Library rating</button>
-      <button role="tab" id="t-gep" aria-controls="p-gep" aria-selected="false" tabindex="-1">Student tracking</button>
-    </div>
-
-    <div id="p-dqm" class="panel" role="tabpanel" aria-labelledby="t-dqm">
-      <div class="panel-top">
-        <div>
-          <h3><span id="dqm-ok">60</span> of 72 reported figures are within the accepted limit</h3>
-          <ul class="legend" id="dqm-legend"></ul>
+    <div class="view" id="v-stu" role="tabpanel" aria-labelledby="t-stu" hidden>
+      <div class="split">
+        <div class="pane">
+          <div class="pane-head"><h3 id="stu-title"></h3>
+            <label class="range">Attendance below <output id="att-out">75%</output><input id="att" type="range" min="50" max="95" value="75"></label></div>
+          <div id="swarm"></div>
+          <ul class="legend"><li><i class="k ok"></i>On track</li><li><i class="k bad"></i>Needs follow-up</li><li><i class="k gone"></i>Left school</li></ul>
         </div>
-        <div class="controls">
-          <label>Accept a difference up to <output id="acc-out">5%</output><input id="acc" type="range" min="1" max="20" value="5"></label>
-          <label>Call it major above <output id="maj-out">10%</output><input id="maj" type="range" min="5" max="60" value="10"></label>
-        </div>
+        <aside class="pane"><div class="pane-head"><h3 id="ls-title"></h3></div><div id="slopes"></div><p class="hint" id="ls-note"></p></aside>
       </div>
-      <div class="dqm-layout">
-        <div class="areas" id="areas"></div>
-        <aside class="detail" id="dqm-detail" aria-live="polite"></aside>
-      </div>
+      <p class="student" id="student" aria-live="polite">Point at a student to see the same student in both charts. Select one to read the record.</p>
     </div>
 
-    <div id="p-lib" class="panel" role="tabpanel" aria-labelledby="t-lib" hidden>
-      <div class="panel-top">
-        <div>
-          <h3 id="lib-title"></h3>
-          <ul class="legend"><li><i class="dot hollow"></i>Round 1</li><li><i class="dot solid"></i>Round 2</li></ul>
-        </div>
-        <div class="seg" role="group" aria-label="Filter by area" id="lib-filter"></div>
-      </div>
-      <div class="lib" id="lib"></div>
-      <p class="note">Score out of 15 on an example scale. Strong is 80% or more. Below 60% needs support.</p>
-    </div>
+    <div class="view" id="v-table" hidden></div>
+  </div>
 
-    <div id="p-gep" class="panel" role="tabpanel" aria-labelledby="t-gep" hidden>
-      <div class="panel-top">
-        <div>
-          <h3 id="gep-title"></h3>
-          <ul class="legend"><li><i class="dot solid"></i>On track</li><li><i class="dot alert"></i>Needs follow-up</li><li><i class="dot left"></i>Left school</li></ul>
-        </div>
-        <div class="controls">
-          <label>Follow up when attendance is below <output id="att-out">75%</output><input id="att" type="range" min="50" max="95" value="75"></label>
-        </div>
-      </div>
-      <div class="strips" id="strips"></div>
-      <div class="gep-foot">
-        <p id="gep-detail" class="detail-line" aria-live="polite">Select a dot to see one student record. Students are shown by code only.</p>
-        <p class="note">For the 43 students with two usable scores, the average life skills score rose from 14.9 to 19.4 out of 30. There was no comparison group, so this does not prove that a programme caused the rise.</p>
-      </div>
+  <div class="entry">
+    <div class="entry-text">
+      <h2>Stop the error before it is sent</h2>
+      <p>These are the book checkout questions from my SurveyCTO form, running with the same rules. Try to enter 4,700 books for a school with 183 students.</p>
+      <ul class="rules" id="rules"></ul>
     </div>
-
-    <h3 class="files-title">Open the full files</h3>
-    <ul class="files">
-      <li><a href="School_Data_Quality_Workbook.xlsx" download><strong>Data quality workbook</strong><span>Excel, 8 sheets with live formulas</span></a></li>
-      <li><a href="Data_Quality_Findings_Report.docx" download><strong>Findings report</strong><span>Word, 2 pages</span></a></li>
-      <li><a href="Field_Visit_Report.docx" download><strong>Field visit report</strong><span>Word, 2 pages</span></a></li>
-      <li><a href="SurveyCTO_School_Check_Form.xlsx" download><strong>Survey form design</strong><span>Excel form for SurveyCTO, not yet tested on a server</span></a></li>
-    </ul>
-  </section>
-
-  <section id="experience" class="band">
-    <div class="wrap section">
-      <div class="section-head"><h2>Project experience</h2></div>
-      <div class="projects">
-        <article>
-          <p class="when">Dec 2024 to Jan 2025</p>
-          <div>
-            <h3>Road Transport Connectivity Improvement Project</h3>
-            <p class="role">Monitoring and Evaluation Officer, Shushilan. ADB funded. Kachpur, Narayanganj.</p>
-            <ul>
-              <li>Helped develop the project questionnaire in KoboToolbox.</li>
-              <li>Monitored household surveys, interviews and group discussions with affected people.</li>
-              <li>Monitored form checking for errors and missing answers, data entry and cleaning.</li>
-              <li>Monitored the recording of community complaints and feedback.</li>
-            </ul>
-          </div>
-        </article>
-        <article>
-          <p class="when">Apr 2025 to Jun 2026</p>
-          <div>
-            <h3>Enhancing Digital Government and Economy (EDGE)</h3>
-            <p class="role">Project management and reporting support, SSIL. World Bank funded. Client: Bangladesh Computer Council.</p>
-            <ul>
-              <li>Supported the Training Evaluation and Monitoring Report, covering test results, satisfaction and use of skills at work.</li>
-              <li>Assisted in preparing training reports for 30 batches, 600 government officials in total.</li>
-              <li>Assisted with the consolidated report on 25 group discussions and workshops.</li>
-            </ul>
-          </div>
-        </article>
-        <article>
-          <p class="when">May 2025 to May 2026</p>
-          <div>
-            <h3>Dhaka City Neighbourhood Upgrading Project, monitoring and final evaluation</h3>
-            <p class="role">Proposal and project management support, SSIL. World Bank funded. Client: Dhaka South City Corporation.</p>
-            <ul>
-              <li>Supported the technical proposal that secured the work, including the M&amp;E approach, methodology and work plan.</li>
-              <li>Followed up on the work plan, deliverables and deadlines.</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-      <div class="jobs">
-        <p><strong>Assistant Manager, Business Development</strong>Services and Solutions International Ltd. (SSIL), Feb 2025 to present</p>
-        <p><strong>Management Trainee</strong>Shushilan, Oct 2024 to Jan 2025</p>
-      </div>
+    <div class="paper">
+      <div class="paper-head"><b>School data check</b><span><button type="button" id="replay">Play example</button><button type="button" id="empty">Clear</button></span></div>
+      <div id="form"></div>
     </div>
-  </section>
+  </div>
 
-  <section id="background" class="wrap section">
-    <div class="section-head"><h2>Background</h2></div>
-    <div class="bg-grid">
-      <div>
-        <h3>Education</h3>
-        <dl>
-          <div><dt>MSS, Development Studies</dt><dd>Khulna University, 2023. Thesis: Livelihood Pattern of Children Living in Orphanages of Khulna City.</dd></div>
-          <div><dt>BSS, Development Studies</dt><dd>Khulna University, 2022. Thesis: Prospects and Challenges of the Waste Management System of KCC Area.</dd></div>
-        </dl>
-      </div>
-      <div>
-        <h3>Training</h3>
-        <dl>
-          <div><dt>Mobile Data Collection Using KoboToolbox</dt><dd>BDJobs E-learning, 2025</dd></div>
-          <div><dt>Google Project Management</dt><dd>Coursera, 2021</dd></div>
-          <div><dt>Professional Development Workshop</dt><dd>Bangladesh Youth Leadership Center, 2021</dd></div>
-        </dl>
-      </div>
-      <div>
-        <h3>Tools and languages</h3>
-        <dl>
-          <div><dt>KoboToolbox</dt><dd>Questionnaire development</dd></div>
-          <div><dt>Microsoft Excel</dt><dd>PivotTables, lookups, IF and COUNTIF</dd></div>
-          <div><dt>Bangla and English</dt><dd>Native, and professional</dd></div>
-        </dl>
-      </div>
-      <div>
-        <h3>Volunteering</h3>
-        <dl>
-          <div><dt>Child Journalist, Channel Agami</dt><dd>Reported on and supported underprivileged children, 2014 to 2015</dd></div>
-          <div><dt>Active Citizen, British Council</dt><dd>Trained to plan and run social action projects, 2017 to 2018</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
+  <div class="files">
+    <h3>Open the working files</h3>
+    <a href="School_Data_Quality_Workbook.xlsx" download><b>Data quality workbook</b><span>Excel, 8 sheets with live formulas</span></a>
+    <a href="Data_Quality_Findings_Report.docx" download><b>Findings report</b><span>Word, 2 pages</span></a>
+    <a href="Field_Visit_Report.docx" download><b>Field visit report</b><span>Word, 2 pages</span></a>
+    <a href="SurveyCTO_School_Check_Form.xlsx" download><b>SurveyCTO form design</b><span>Excel form with built-in checks</span></a>
+  </div>
+</section>
 
-  <section id="contact" class="contact">
-    <div class="wrap section">
-      <h2>Get in touch</h2>
-      <p>Email me about monitoring, evaluation or research.</p>
-      <div class="actions">
-        <a class="btn primary" href="mailto:mdrizviazim@gmail.com">mdrizviazim@gmail.com</a>
-        <button id="copy" class="btn ghost" type="button">Copy email</button>
-      </div>
+<section class="light" id="experience">
+  <div class="wrap">
+    <h2>Two years on donor-funded projects</h2>
+    <p class="lede">Choose a skill to see where I used it, or select a bar to read what I did.</p>
+    <div class="chips" id="chips" role="group" aria-label="Skills"></div>
+    <div class="gantt" id="gantt"></div>
+    <article class="job" id="job" aria-live="polite"></article>
+  </div>
+</section>
+
+<section class="light" id="background">
+  <div class="wrap bg">
+    <h2>Background</h2>
+    <div>
+      <h3>Education</h3>
+      <p><b>MSS, Development Studies</b>Khulna University, 2023. Thesis: Livelihood Pattern of Children Living in Orphanages of Khulna City.</p>
+      <p><b>BSS, Development Studies</b>Khulna University, 2022. Thesis: Prospects and Challenges of the Waste Management System of KCC Area.</p>
     </div>
-  </section>
+    <div>
+      <h3>Training</h3>
+      <p><b>Mobile Data Collection Using KoboToolbox</b>BDJobs E-learning, 2025</p>
+      <p><b>Google Project Management</b>Coursera, 2021</p>
+      <p><b>Professional Development Workshop</b>Bangladesh Youth Leadership Center, 2021</p>
+    </div>
+    <div>
+      <h3>Volunteering and languages</h3>
+      <p><b>Child Journalist, Channel Agami</b>Reported on and supported underprivileged children, 2014 to 2015</p>
+      <p><b>Active Citizen, British Council</b>Trained to plan and run social action projects, 2017 to 2018</p>
+      <p><b>Bangla and English</b>Native, and professional</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <p>For monitoring, evaluation or research work</p>
+  <a class="mail" href="mailto:mdrizviazim@gmail.com">mdrizviazim@gmail.com</a>
+  <div><button class="btn solid" id="copy" type="button">Copy email</button><a class="btn line" href="Rizvi_Azim_Khan_CV.pdf" download>Download CV</a></div>
+  <footer>Md. Rizvi Azim Khan, Dhaka, Bangladesh. Dashboard data is fictional.</footer>
+</section>
 </main>
-
-<footer class="wrap foot"><p>Md. Rizvi Azim Khan, Dhaka, Bangladesh. Work sample data is fictional. Site and samples made with AI assistance.</p></footer>
+<div class="tip" id="tip" hidden></div>
+<script src="data.js"></script>
 <script src="app.js"></script>
+<script src="scene.js"></script>
+<script src="form.js"></script>
 </body>
 </html>
